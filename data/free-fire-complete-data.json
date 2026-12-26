@@ -29,19 +29,8 @@
    "Images optimized for web (max 1000px JPEG) so the package can be attached/uploaded from a phone",
    "Luck Royale reduced to Gold Royale only (owner decision); Booyah Pass seasonal rule kept"
   ],
-  "how_to_use": "Upload this whole package (or free-fire-complete-data.json + assets/) to Google AI Studio together with the build prompt. Build the website ONLY from this data and these images."
+  "how_to_use": "Lovable project: data is served from /data/free-fire-complete-data.json and images from /assets/ (image.path values like assets/name.jpg map to /assets/name.jpg). Build ONLY from this data and these images."
  },
- "strict_rules_for_ai_studio": [
-  "Use ONLY the data in this file. Do NOT invent, guess, or fill in any fact, number, name, stat, price, date, or skill effect that is not written here.",
-  "If a field is null or missing, display 'Data coming soon' in that place. Never replace a null with your own value.",
-  "Every item has data_status: 'verified' = confirmed; 'may_be_outdated' = patches may have changed it, show a small 'may change with updates' note; 'needs_verification' = show 'verification pending' instead of presenting it as fact.",
-  "Images: use each item's image.path file from the assets folder exactly. If image.status is 'missing', build image.placeholder exactly as described. NEVER insert random/unrelated images, generated substitutes, or another item's image.",
-  "Booyah Pass and Gold Royale are seasonal: show only the current season/bundle from owner screenshots; without a current screenshot show 'Data coming soon' for season-specific fields. Do not add other Luck Royale sections — owner excluded them.",
-  "Do not add characters, weapons, pets, maps, tournaments or items not in this file.",
-  "Keep names and numbers exactly as written, including ranges and conflict notes.",
-  "Unofficial fan project: visible footer 'Unofficial fan project. Not affiliated with Garena. Free Fire is a trademark of Garena.'",
-  "Build a rich fan encyclopedia (better than a wiki): Home, Characters, Pets, Weapons, Maps, Modes, Items & Utilities Usage, Ranked, Esports, Events — with search, category filters, and a detail page per item (description, details table, data_status badge, image/placeholder)."
- ],
  "sections": [
   {
    "section": "overview_modes",
@@ -14267,5 +14256,16 @@
    "section": "utilities_usage",
    "need": "Heal UAV-Lite current heal values"
   }
+ ],
+ "strict_rules_for_lovable": [
+  "Use ONLY the data in this file. Do NOT invent, guess, or fill in any fact, number, name, stat, price, date, or skill effect that is not written here.",
+  "If a field is null or missing, display 'Data coming soon' in that place. Never replace a null with your own value.",
+  "Every item has data_status: 'verified' = confirmed; 'may_be_outdated' = patches may have changed it, show a small 'may change with updates' note; 'needs_verification' = show 'verification pending' instead of presenting it as fact.",
+  "Images: use each item's image.path file from the assets folder exactly. If image.status is 'missing', build image.placeholder exactly as described. NEVER insert random/unrelated images, generated substitutes, or another item's image.",
+  "Booyah Pass and Gold Royale are seasonal: show only the current season/bundle from owner screenshots; without a current screenshot show 'Data coming soon' for season-specific fields. Do not add other Luck Royale sections — owner excluded them.",
+  "Do not add characters, weapons, pets, maps, tournaments or items not in this file.",
+  "Keep names and numbers exactly as written, including ranges and conflict notes.",
+  "Unofficial fan project: visible footer 'Unofficial fan project. Not affiliated with Garena. Free Fire is a trademark of Garena.'",
+  "Build a rich fan encyclopedia (better than a wiki): Home, Characters, Pets, Weapons, Maps, Modes, Items & Utilities Usage, Ranked, Esports, Events — with search, category filters, and a detail page per item (description, details table, data_status badge, image/placeholder)."
  ]
 }
