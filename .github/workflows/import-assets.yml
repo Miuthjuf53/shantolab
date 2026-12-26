@@ -1,0 +1,37 @@
+name: Import FF Arena BD assets
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download package and extract data + images
+        run: |
+          curl -L -o package.zip "https://muse.ai/files/1399095189960582/1811247936655716/7h18c6f8y12ni95n6r3kb82n/ff-arena-bd-lovable-package.zip"
+          unzip -q package.zip -d package
+          mkdir -p assets data
+          cp package/public/assets/*.jpg assets/
+          cp package/public/data/free-fire-complete-data.json data/
+          rm -rf package package.zip
+          echo "Images: $(ls assets | wc -l)"
+          ls -la data
+      - name: Commit assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets data
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Add Free Fire fan site data and 438 images"
+            git push
+          fi
